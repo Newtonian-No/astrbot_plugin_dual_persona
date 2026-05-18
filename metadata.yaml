@@ -1,0 +1,10 @@
+name: astrbot_plugin_dual_persona
+version: 1.0.0
+author: AstrBot Plugin Contributors
+description: "双层意识流人格插件：潜意识提取情感 → 主意识表达。支持代码专家模式自动路由与多人格热切换。"
+repo: "https://github.com/Newtonian-No/astrbot_plugin_dual_persona"
+tags:
+  - persona
+  - subconscious
+  - code-expert
+  - dual-consciousness

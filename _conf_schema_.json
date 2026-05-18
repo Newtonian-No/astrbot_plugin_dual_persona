@@ -1,0 +1,107 @@
+{
+  "_schema_version": "1.0",
+  "active_persona_name": {
+    "type": "string",
+    "default": "",
+    "label": "当前激活的人格名称",
+    "description": "填写 personas 列表中某个已定义人格的 name。留空则不做人格注入，仅走默认 LLM。",
+    "required": false
+  },
+  "personas": {
+    "type": "list",
+    "default": [],
+    "label": "人格列表",
+    "description": "定义多个人格，每个包含名称、潜意识 Prompt 与主意识 Prompt。所有人格 Prompt 默认为空，请自行填写。",
+    "item_schema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "default": "",
+          "label": "人格名称",
+          "description": "用于 active_persona_name 匹配的标识符，例如 '小助手'、'毒舌兄'",
+          "required": true
+        },
+        "subconscious_prompt": {
+          "type": "string",
+          "default": "",
+          "label": "潜意识设定 Prompt",
+          "description": "发送给潜意识 LLM 的 System Prompt，用于提取情绪短语。例如：'你是一个情感探测器，请用[情绪]格式简短输出'。",
+          "required": false
+        },
+        "consciousness_prompt": {
+          "type": "string",
+          "default": "",
+          "label": "主意识设定 Prompt",
+          "description": "注入主 LLM 的 System Prompt。占位符 {emotion} 会被替换为潜意识结果。例如：'你现在是 {name}，当前情绪为 {emotion}'。",
+          "required": false
+        }
+      }
+    }
+  },
+  "code_expert_prompt": {
+    "type": "string",
+    "default": "",
+    "label": "代码专家人格的 System Prompt",
+    "description": "当检测到代码意图时，注入此 Prompt 并跳过潜意识环节。例如：'你是一个资深 Python 工程师，请直接输出高质量代码'。",
+    "required": false
+  },
+  "code_trigger_regex": {
+    "type": "string",
+    "default": "class |def |报错|Error|Traceback|调试|debug|帮我写|帮我改|代码",
+    "label": "代码意图触发正则表达式",
+    "description": "匹配用户消息的正则。默认匹配常见编程关键词。系统同时会自动检测 /c 前缀。",
+    "required": false
+  },
+  "subconscious_api_config": {
+    "type": "object",
+    "properties": {
+      "base_url": {
+        "type": "string",
+        "default": "",
+        "label": "潜意识 API 的 Base URL",
+        "description": "如果为空，默认使用 AstrBot 主 LLM 进行潜意识调用。示例：https://api.openai.com/v1",
+        "required": false
+      },
+      "api_key": {
+        "type": "string",
+        "default": "",
+        "label": "潜意识 API 的 Key",
+        "description": "为空时自动回退到 AstrBot 主 provider。",
+        "required": false
+      },
+      "model_name": {
+        "type": "string",
+        "default": "",
+        "label": "潜意识模型名称",
+        "description": "为空时自动使用快速模型（如 gpt-3.5-turbo）。若三项全部为空，跳过潜意识调用，情绪回退为 [平静]。",
+        "required": false
+      }
+    },
+    "label": "潜意识独立 API 配置",
+    "description": "为潜意识单独配置 LLM 端点。全部留空则使用主模型。",
+    "required": false
+  },
+  "temperature_settings": {
+    "type": "object",
+    "properties": {
+      "persona_mode_temp": {
+        "type": "number",
+        "default": 0.8,
+        "label": "人格模式温度 (persona_mode_temp)",
+        "description": "非代码意图下的 LLM temperature，默认 0.8。",
+        "required": false
+      },
+      "code_mode_temp": {
+        "type": "number",
+        "default": 0.2,
+        "label": "代码模式温度 (code_mode_temp)",
+        "description": "代码意图下的 LLM temperature，默认 0.2。",
+        "required": false
+      }
+    },
+    "label": "温度设置",
+    "description": "控制 LLM 输出的随机性。",
+    "required": false
+  }
+}

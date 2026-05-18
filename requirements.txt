@@ -1,0 +1,7 @@
+# AstrBot Plugin: 双重人格 (Dual Persona)
+# 依赖项 — 核心功能
+# AstrBot V3 运行时已内置下列包，此文件用于文档 & 独立开发环境
+
+# OpenAI/Pydantic 已在 AstrBot 运行时提供
+openai>=1.0.0
+pydantic>=2.0.0
